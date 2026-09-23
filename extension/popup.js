@@ -1,0 +1,1 @@
+document.getElementById('scan').onclick=async()=>{const [tab]=await chrome.tabs.query({active:true,currentWindow:true});chrome.tabs.sendMessage(tab.id,{type:'PAGE_TEXT'},r=>{document.getElementById('out').textContent=r?.text||'No readable page text.';});};

@@ -1,0 +1,1 @@
+function text(){return document.body?.innerText?.slice(0,50000)||''}chrome.runtime.onMessage.addListener((msg,_sender,send)=>{if(msg.type==='PAGE_TEXT')send({text:text(),url:location.href,title:document.title});});
