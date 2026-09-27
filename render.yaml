@@ -27,8 +27,9 @@ services:
       - key: OLLAMA_MODEL
         value: gemma3:4b
 
-  - type: static
+  - type: web
     name: uib-ai-web
+    env: static
     buildCommand: cd frontend && npm install && npm run build
     staticPublishPath: frontend/dist
     envVars:
